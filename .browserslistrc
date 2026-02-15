@@ -1,0 +1,9 @@
+# Browsers that we support
+> 0.2%
+not dead
+Android >= 4.4
+iOS >= 9
+Chrome >= 49
+Firefox >= 44
+Safari >= 9
+Edge >= 14

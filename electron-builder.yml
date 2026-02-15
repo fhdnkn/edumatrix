@@ -1,0 +1,59 @@
+appId: com.edumatrix.app
+productName: Edumatrix
+copyright: Copyright © 2024 Ahmed Ibrahim
+
+# Directories
+directories:
+  output: release
+  buildResources: build
+
+# Files to include
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+
+# Windows Configuration
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  icon: public/favicon.ico
+  publisherName: Ahmed Ibrahim
+
+# NSIS Installer Configuration
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  installerIcon: public/favicon.ico
+  uninstallerIcon: public/favicon.ico
+  installerHeaderIcon: public/favicon.ico
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Edumatrix
+  runAfterFinish: true
+  installerLanguages:
+    - en_US
+    - ar
+
+# macOS Configuration
+mac:
+  target:
+    - dmg
+  icon: public/icon.icns
+  category: public.app-category.education
+
+# Linux Configuration
+linux:
+  target:
+    - AppImage
+  icon: public/icon.png
+  category: Education
+
+# Auto-update configuration (for later)
+publish:
+  provider: github
+  owner: your-github-username
+  repo: edumatrix
+  releaseType: release

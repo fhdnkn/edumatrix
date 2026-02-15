@@ -1,0 +1,44 @@
+# Task: Implement Bulk Delete for Users
+
+# Task: Implement Bulk Delete for Users
+
+- [x] Add "Students" tab to sidebar
+- [x] Create `StudentsList` component
+- [x] Implement smart pagination
+- [x] Add course details and attendance stats to students list
+- [x] Ensure admin has full system access (prioritize role over stored permissions) logic <!-- id: 0 -->
+- [x] Add checkboxes to table header and rows <!-- id: 1 -->
+- [x] Implement UI for Footer Settings (Text, Logo, Page Numbers) <!-- id: 4 -->
+- [x] Connect UI to State and Update `generateSimplePDF` Call <!-- id: 5 -->
+- [x] Swap Footer Logo (Left) and Text (Right) <!-- id: 7 -->
+- [x] Translate "Page" to "صفحة" in PDF Output <!-- id: 8 -->
+- [x] Fix White Screen on Refresh (Attendance.jsx crash) <!-- id: 9 -->
+- [x] Fix Settings Tab Crash (Undefined 'lecture') <!-- id: 10 -->
+- [x] Fix Settings Tab Crash (Undefined 'warning1') <!-- id: 11 -->
+- [x] Fix Settings Tab Crash (Undefined 'warning1') <!-- id: 11 -->
+- [x] Resize Footer Logo to Match Text Size <!-- id: 12 -->
+- [x] Ensure "Tajawal" Font is Used in PDF Footer <!-- id: 13 -->
+- [x] Move Footer Logo Down 10px <!-- id: 14 -->
+- [x] Customize First Warning Report (Dates, Icon, Text) <!-- id: 15 -->
+- [x] Refine First Warning Title (Yellow Icon, Lifted Text, Red Underline) <!-- id: 16 -->
+- [x] Align Course Info to Left <!-- id: 17 -->
+- [x] Add Report Date Row (English) <!-- id: 18 -->
+- [x] Remove Default Arabic Date from Footer/Header <!-- id: 19 -->
+- [x] Align Warning Text to List Items <!-- id: 20 -->
+- [x] Add "Hand Holding Pen" Icon to List Items & Fix Alignment <!-- id: 21 -->
+- [x] Move Icons Down 7px <!-- id: 22 -->
+- [x] Add Custom Date Range Inputs to Export Modal <!-- id: 23 -->
+- [x] Use Custom Dates in Warning Report Text <!-- id: 24 -->
+- [x] Lift Table Text 6px Up <!-- id: 25 -->
+- [x] Add Instructor/TA Signatures below Table <!-- id: 26 -->
+- [x] Add Instructor/TA Signatures below Table <!-- id: 26 -->
+- [x] Add Instructor/TA Name Inputs to Export Modal <!-- id: 27 -->
+- [x] Use Custom Instructor/TA Names in Report <!-- id: 28 -->
+- [x] Add Labels "Instructor" and "Teaching Assistant" Above Names <!-- id: 29 -->
+- [x] Implement Pagination & Footer Margin (10px gap) <!-- id: 30 -->
+- [x] Implement Pagination & Footer Margin (10px gap) <!-- id: 30 -->
+- [x] Implement Pagination & Footer Margin (10px gap) <!-- id: 30 -->
+- [x] Implement Advanced Pagination (Repeated Headers, No Row Breaks) <!-- id: 32 -->
+- [x] Restore Arabic "Page" Word in Footer (Image workaround) <!-- id: 31 -->
+- [x] Fix Red Strips Misalignment (Draw Over Footer) <!-- id: 33 -->
+- [/] Verification <!-- id: 6 -->

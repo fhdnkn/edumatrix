@@ -1,0 +1,32 @@
+{
+    "cli": {
+        "version": ">= 3.0.0"
+    },
+    "build": {
+        "development": {
+            "developmentClient": true,
+            "distribution": "internal"
+        },
+        "preview": {
+            "distribution": "internal"
+        },
+        "apk": {
+            "distribution": "internal",
+            "android": {
+                "buildType": "apk"
+            }
+        },
+        "production": {}
+    },
+    "submit": {
+        "production": {
+            "ios": {
+                "ascAppId": "6756536837",
+                "appleId": "ahmedibrahim@icloud.com",
+                "ascApiKeyPath": "D:/Course File/AuthKey_CR8TK2R5QM.p8",
+                "ascApiKeyIssuerId": "71587f28-4133-458a-8d02-2d99e32ceb3f",
+                "ascApiKeyId": "CR8TK2R5QM"
+            }
+        }
+    }
+}

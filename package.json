@@ -1,0 +1,112 @@
+{
+  "name": "edumatrix",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Edumatrix - Educational Assessment & Analytics Platform",
+  "author": "Ahmed Ibrahim",
+  "main": "electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "electron:dev": "concurrently \"vite\" \"wait-on http://localhost:5173 && electron .\"",
+    "electron:build": "vite build && electron-builder",
+    "electron:build:win": "vite build && electron-builder --win",
+    "electron:build:mac": "vite build && electron-builder --mac",
+    "electron:build:linux": "vite build && electron-builder --linux"
+  },
+  "dependencies": {
+    "@react-oauth/google": "^0.12.2",
+    "@supabase/supabase-js": "^2.85.0",
+    "@tanstack/react-query": "^5.90.12",
+    "clsx": "^2.1.1",
+    "cors": "^2.8.5",
+    "electron-updater": "^6.6.2",
+    "exceljs": "^4.4.0",
+    "express": "^5.2.1",
+    "file-saver": "^2.0.5",
+    "framer-motion": "^12.23.24",
+    "html2canvas": "^1.4.1",
+    "html5-qrcode": "^2.3.8",
+    "jspdf": "^3.0.4",
+    "jszip": "^3.10.1",
+    "localforage": "^1.10.0",
+    "lucide-react": "^0.460.0",
+    "pdf-lib": "^1.17.1",
+    "pocketbase": "^0.26.8",
+    "puppeteer-core": "^24.34.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0",
+    "recharts": "^3.5.1",
+    "sonner": "^2.0.7",
+    "sql.js": "^1.13.0",
+    "tailwind-merge": "^2.5.4",
+    "xlsx": "^0.18.5"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-legacy": "^7.2.1",
+    "@vitejs/plugin-react": "^4.3.3",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.2.1",
+    "electron": "^39.2.7",
+    "electron-builder": "^26.0.12",
+    "eslint": "^9.15.0",
+    "eslint-plugin-react": "^7.37.2",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.14",
+    "globals": "^15.12.0",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "vite": "^7.2.4",
+    "vite-plugin-mkcert": "^1.17.9",
+    "wait-on": "^9.0.3"
+  },
+  "build": {
+    "appId": "com.edumatrix.app",
+    "productName": "Edumatrix",
+    "copyright": "Copyright © 2024 Ahmed Ibrahim",
+    "directories": {
+      "output": "release",
+      "buildResources": "build"
+    },
+    "files": [
+      "dist/**/*",
+      "electron/**/*",
+      "package.json"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "public/favicon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "Edumatrix"
+    },
+    "mac": {
+      "target": [
+        "dmg"
+      ],
+      "icon": "public/icon.icns"
+    },
+    "linux": {
+      "target": [
+        "AppImage"
+      ],
+      "icon": "public/icon.png"
+    }
+  }
+}
