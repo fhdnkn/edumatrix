@@ -80,19 +80,19 @@ export const AuthProvider = ({ children }) => {
                 }
 
                 try {
-                    const profileData = await pb.collection('profiles').getOne(targetUserId);
+                    // Search by user relation field (not by ID)
+                    const profileData = await pb.collection('profiles').getFirstListItem(`user="${targetUserId}"`);
                     setProfile(profileData);
                 } catch (error) {
-                    console.error('Error fetching profile:', error);
-                    // If profile not found, use the user record itself as fallback
+                    // Profile not found - create one
                     if (error.status === 404) {
-                        // Try to create a profile from the user record
                         try {
                             const profileData = await pb.collection('profiles').create({
-                                id: targetUserId,
+                                user: targetUserId,
                                 email: user.email,
                                 full_name: user.name || user.email,
-                                permissions: { overview_view: true }
+                                role: 'instructor',
+                                permissions: { overview_view: true, attendance_access: true }
                             });
                             setProfile(profileData);
                         } catch (createError) {
@@ -100,6 +100,7 @@ export const AuthProvider = ({ children }) => {
                             setProfile({ permissions: { overview_view: true } });
                         }
                     } else {
+                        console.error('Error fetching profile:', error);
                         setProfile({ permissions: { overview_view: true } });
                     }
                 }
