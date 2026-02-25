@@ -27,4 +27,5 @@ pb.authStore.onChange((token, record) => {
     }
 });
 
+export { pb };
 export default pb;
