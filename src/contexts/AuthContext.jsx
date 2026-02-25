@@ -13,23 +13,6 @@ export const AuthProvider = ({ children }) => {
     const [initialCheckDone, setInitialCheckDone] = useState(false);
 
     useEffect(() => {
-        // Check if this is a new browser session (not remembered)
-        const checkSessionPersistence = () => {
-            const rememberMe = localStorage.getItem('rememberMe') === 'true';
-            const hadTempSession = sessionStorage.getItem('tempSession') === 'true';
-
-            if (!rememberMe && !hadTempSession) {
-                const hasStoredAuth = localStorage.getItem('pocketbase_auth');
-                if (hasStoredAuth && !rememberMe) {
-                    console.log('Clearing session - user did not choose to be remembered');
-                    pb.authStore.clear();
-                    return;
-                }
-            }
-        };
-
-        checkSessionPersistence();
-
         // Check current auth state
         const currentUser = pb.authStore.record;
         setUser(currentUser);

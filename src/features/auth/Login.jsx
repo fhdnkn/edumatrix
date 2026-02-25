@@ -76,7 +76,7 @@ const Login = () => {
                 // Check if user must change password
                 let profileData = null;
                 try {
-                    profileData = await pb.collection('profiles').getOne(authData.record.id);
+                    profileData = await pb.collection('profiles').getFirstListItem(`user="${authData.record.id}"`);
                 } catch (e) {
                     // Profile may not exist yet
                 }
