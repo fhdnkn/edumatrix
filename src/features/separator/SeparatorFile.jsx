@@ -73,7 +73,7 @@ const SeparatorFile = () => {
         const checkDriveConnection = async () => {
             if (!selectedCourse) return;
 
-            const connected = googleDriveApi.isConnected();
+            const connected = googleDriveApi.isGoogleConnected();
             setDriveConnected(connected);
 
             if (connected && selectedCourse.course_file_folder_id) {
@@ -97,7 +97,8 @@ const SeparatorFile = () => {
     // Connect to Google Drive
     const handleConnectDrive = async () => {
         try {
-            await googleDriveApi.connect();
+            await googleDriveApi.loadGoogleAPI();
+            await googleDriveApi.requestGoogleAccess();
             setDriveConnected(true);
             addToast('تم الاتصال بـ Google Drive بنجاح', 'success');
         } catch (error) {

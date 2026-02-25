@@ -7,7 +7,7 @@ WORKDIR /app
 COPY package.json package-lock.json* ./
 
 # Install only web dependencies (skip Electron/Puppeteer scripts)
-RUN npm install --ignore-scripts --legacy-peer-deps
+RUN npm install --ignore-scripts --legacy-peer-deps && npm install terser --ignore-scripts
 
 # Copy source code
 COPY . .
@@ -27,9 +27,9 @@ RUN echo 'server { \
     root /usr/share/nginx/html; \
     index index.html; \
     location / { \
-        try_files $uri $uri/ /index.html; \
+    try_files $uri $uri/ /index.html; \
     } \
-}' > /etc/nginx/conf.d/default.conf
+    }' > /etc/nginx/conf.d/default.conf
 
 EXPOSE 80
 
